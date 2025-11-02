@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Grand Hotel</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Header */
+  header {
+    background: #1a3c40;
+    color: white;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 28px;
+  }
+
+  .login-btn {
+    background: #a36840;
+    color: rgb(180, 28, 28);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  .login-btn:hover {
+    background: #ff4500;
+  }
+
+  .location {
+    text-align: center;
+    color: #555;
+    margin: 20px 0;
+    font-size: 18px;
+  }
+
+  /* Rooms */
+  .rooms {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+  }
+
+  .room-card {
+    background: white;
+    width: 280px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .room-card:hover {
+    transform: translateY(-10px);
+  }
+
+  .room-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .room-card:hover img {
+    transform: scale(1.1);
+  }
+
+  .room-info {
+    padding: 15px;
+    text-align: center;
+  }
+
+  .room-info h3 {
+    margin-bottom: 10px;
+  }
+
+  .price {
+    color: #1a3c40;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  /* Dropdown options */
+  .options {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+    text-align: left;
+    background: #e6f2f2;
+    padding: 0 15px;
+  }
+
+  .options p {
+    margin: 10px 0;
+  }
+
+  .btn {
+    background: #1a3c40;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  .btn:hover {
+    background: #2c5d63;
+  }
+
+  /* Features Section */
+  .features {
+    text-align: center;
+    padding: 50px 20px;
+    background: #fff;
+    animation: fadeIn 2s;
+  }
+
+  .features h2 {
+    color: #1a3c40;
+    margin-bottom: 30px;
+  }
+
+  .feature-boxes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .feature-box {
+    background: #f0f8ff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 200px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  .feature-box:hover {
+    transform: translateY(-10px);
+    background: #d0efff;
+  }
+
+  .feature-box img {
+    width: 60px;
+    margin-bottom: 15px;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Royal Grand Hotel</h1>
+  <button class="login-btn">Login</button>
+</header>
+
+<p class="location">📍 Location: Hyderabad, India</p>
+
+<div class="rooms">
+
+  <!-- Standard Room -->
+<div class="room-card">
+  <img src="https://images.unsplash.com/photo-1590496793925-220d45eb3e60" alt="Standard Room">
+  <div class="room-info">
+    <h3>Standard Room</h3>
+    <p class="price">₹2500 / night</p>
+    <button class="btn" onclick="toggleOptions(this)">View Options</button>
+    <div class="options">
+      <p>✅ AC & Fan</p>
+      <p>✅ Free Wi-Fi</p>
+      <p>✅ TV with Cable</p>
+      <p>✅ 1 Queen Bed</p>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Luxury Room -->
+  <div class="room-card">
+    <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b" alt="Luxury Room">
+    <div class="room-info">
+      <h3>Luxury Room</h3>
+      <p class="price">₹5500 / night</p>
+      <button class="btn" onclick="toggleOptions(this)">View Options</button>
+      <div class="options">
+        <p>✅ King Size Bed</p>
+        <p>✅ City View Balcony</p>
+        <p>✅ Mini-Bar</p>
+        <p>✅ Free Breakfast</p>
+        <p>✅ 24/7 Room Service</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Suite Room -->
+  <div class="room-card">
+    <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c" alt="Suite Room">
+    <div class="room-info">
+      <h3>Suite Room</h3>
+      <p class="price">₹8000 / night</p>
+      <button class="btn" onclick="toggleOptions(this)">View Options</button>
+      <div class="options">
+        <p>✅ Two Bedrooms</p>
+        <p>✅ Private Living Area</p>
+        <p>✅ Jacuzzi</p>
+        <p>✅ Free Breakfast & Dinner</p>
+        <p>✅ Personal Butler Service</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Features Section -->
+<div class="features">
+  <h2>Our Features</h2>
+  <div class="feature-boxes">
+    <div class="feature-box">
+      <img src="https://img.icons8.com/ios-filled/100/000000/wifi.png" alt="WiFi">
+      <p>Free Wi-Fi</p>
+    </div>
+    <div class="feature-box">
+      <img src="https://img.icons8.com/ios-filled/100/000000/swimming-pool.png" alt="Pool">
+      <p>Swimming Pool</p>
+    </div>
+    <div class="feature-box">
+      <img src="https://img.icons8.com/ios-filled/100/000000/restaurant.png" alt="Restaurant">
+      <p>Restaurant & Bar</p>
+    </div>
+    <div class="feature-box">
+      <img src="https://img.icons8.com/ios-filled/100/000000/room-service.png" alt="Room Service">
+      <p>24/7 Room Service</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleOptions(button){
+  const options = button.nextElementSibling;
+  if(options.style.maxHeight){
+    options.style.maxHeight = null;
+  } else {
+    options.style.maxHeight = options.scrollHeight + "px";
+  }
+}
+</script>
+
+</body>
+</html>
